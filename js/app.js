@@ -2,7 +2,8 @@
 const state = {
     currentPage: 'start',
     currentQuestion: 0,
-    answers: {}
+    answers: {},
+    questions: [] // 本次测试抽取的题目
 };
 
 // DOM 元素
@@ -18,10 +19,13 @@ const elements = {
     progressText: document.getElementById('progressText'),
     questionText: document.getElementById('questionText'),
     optionsContainer: document.getElementById('optionsContainer'),
+    resultEmoji: document.getElementById('resultEmoji'),
     resultCode: document.getElementById('resultCode'),
     resultName: document.getElementById('resultName'),
+    resultSlogan: document.getElementById('resultSlogan'),
     resultDescription: document.getElementById('resultDescription'),
     resultTraits: document.getElementById('resultTraits'),
+    funFactsList: document.getElementById('funFactsList'),
     careerList: document.getElementById('careerList')
 };
 
@@ -46,19 +50,20 @@ function switchPage(pageName) {
 function startQuiz() {
     state.currentQuestion = 0;
     state.answers = {};
+    state.questions = getRandomQuestions(); // 随机抽取题目
     switchPage('quiz');
     showQuestion();
 }
 
 // 显示题目
 function showQuestion() {
-    const question = questions[state.currentQuestion];
+    const question = state.questions[state.currentQuestion];
     elements.questionText.textContent = question.text;
-    
+
     // 更新进度
-    const progress = ((state.currentQuestion + 1) / questions.length) * 100;
+    const progress = ((state.currentQuestion + 1) / state.questions.length) * 100;
     elements.progressFill.style.width = `${progress}%`;
-    elements.progressText.textContent = `${state.currentQuestion + 1} / ${questions.length}`;
+    elements.progressText.textContent = `${state.currentQuestion + 1} / ${state.questions.length}`;
     
     // 渲染选项
     elements.optionsContainer.innerHTML = '';
@@ -82,7 +87,7 @@ function showQuestion() {
     elements.nextBtn.disabled = !state.answers[question.id];
     
     // 最后一题时改变按钮文字
-    if (state.currentQuestion === questions.length - 1) {
+    if (state.currentQuestion === state.questions.length - 1) {
         elements.nextBtn.textContent = '查看结果';
     } else {
         elements.nextBtn.textContent = '下一题';
@@ -101,7 +106,7 @@ function createOptionButton(option, text) {
 
 // 选择选项
 function selectOption(option) {
-    const question = questions[state.currentQuestion];
+    const question = state.questions[state.currentQuestion];
     state.answers[question.id] = option;
     
     // 更新UI
@@ -123,11 +128,11 @@ function prevQuestion() {
 
 // 下一题
 function nextQuestion() {
-    if (!state.answers[questions[state.currentQuestion].id]) {
+    if (!state.answers[state.questions[state.currentQuestion].id]) {
         return;
     }
-    
-    if (state.currentQuestion < questions.length - 1) {
+
+    if (state.currentQuestion < state.questions.length - 1) {
         state.currentQuestion++;
         showQuestion();
     } else {
@@ -143,11 +148,11 @@ function calculateResult() {
         T: 0, F: 0,
         J: 0, P: 0
     };
-    
-    questions.forEach(question => {
+
+    state.questions.forEach(question => {
         const answer = state.answers[question.id];
         if (!answer) return;
-        
+
         const dimension = question.dimension;
         if (answer === 'A') {
             counts[dimension[0]]++;
@@ -170,8 +175,10 @@ function showResult() {
     const type = calculateResult();
     const result = personalityTypes[type];
     
+    elements.resultEmoji.textContent = result.emoji;
     elements.resultCode.textContent = type;
     elements.resultName.textContent = result.name;
+    elements.resultSlogan.textContent = result.slogan;
     elements.resultDescription.textContent = result.description;
     
     // 渲染特征标签
@@ -181,6 +188,14 @@ function showResult() {
         tag.className = 'trait-tag';
         tag.textContent = trait;
         elements.resultTraits.appendChild(tag);
+    });
+    
+    // 渲染趣味小特点
+    elements.funFactsList.innerHTML = '';
+    result.funFacts.forEach(fact => {
+        const li = document.createElement('li');
+        li.textContent = fact;
+        elements.funFactsList.appendChild(li);
     });
     
     elements.careerList.textContent = result.careers;

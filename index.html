@@ -23,9 +23,9 @@
                 <div class="divider"></div>
                 <p class="description">
                     MBTI（迈尔斯-布里格斯类型指标）将人格分为16种类型。
-                    <br>通过12道简单的选择题，发现属于你的独特人格类型。
+                    <br>通过16道简单的选择题，发现属于你的独特人格类型。
                 </p>
-                <p class="time-info">预计用时：2-3分钟</p>
+                <p class="time-info">预计用时：3-4分钟</p>
                 <button id="startBtn" class="btn btn-primary">开始测试</button>
             </div>
         </section>
@@ -37,7 +37,7 @@
                     <div class="progress-bar">
                         <div id="progressFill" class="progress-fill"></div>
                     </div>
-                    <span id="progressText" class="progress-text">1 / 12</span>
+                    <span id="progressText" class="progress-text">1 / 20</span>
                 </div>
                 <div id="questionContainer" class="question-container">
                     <p id="questionText" class="question-text"></p>
@@ -54,12 +54,18 @@
         <!-- 结果页 -->
         <section id="result" class="page">
             <div class="card result-card">
+                <div id="resultEmoji" class="result-emoji"></div>
                 <p class="result-label">你的人格类型是</p>
                 <h1 id="resultCode" class="result-code"></h1>
                 <h2 id="resultName" class="result-name"></h2>
+                <p id="resultSlogan" class="result-slogan"></p>
                 <div class="divider"></div>
                 <p id="resultDescription" class="result-description"></p>
                 <div id="resultTraits" class="result-traits"></div>
+                <div id="resultFunFacts" class="result-fun-facts">
+                    <h3>你的小特点</h3>
+                    <ul id="funFactsList"></ul>
+                </div>
                 <div id="resultCareers" class="result-careers">
                     <h3>适合的职业方向</h3>
                     <p id="careerList"></p>
