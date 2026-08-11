@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 人格测试</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 开始页 -->
+        <section id="start" class="page active">
+            <div class="card">
+                <h1 class="title">MBTI 人格测试</h1>
+                <p class="subtitle">探索你的性格类型</p>
+                <div class="divider"></div>
+                <p class="description">
+                    MBTI（迈尔斯-布里格斯类型指标）将人格分为16种类型。
+                    <br>通过12道简单的选择题，发现属于你的独特人格类型。
+                </p>
+                <p class="time-info">预计用时：2-3分钟</p>
+                <button id="startBtn" class="btn btn-primary">开始测试</button>
+            </div>
+        </section>
+
+        <!-- 测试页 -->
+        <section id="quiz" class="page">
+            <div class="card">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressText" class="progress-text">1 / 12</span>
+                </div>
+                <div id="questionContainer" class="question-container">
+                    <p id="questionText" class="question-text"></p>
+                    <div id="optionsContainer" class="options-container">
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>上一题</button>
+                    <button id="nextBtn" class="btn btn-primary" disabled>下一题</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section id="result" class="page">
+            <div class="card result-card">
+                <p class="result-label">你的人格类型是</p>
+                <h1 id="resultCode" class="result-code"></h1>
+                <h2 id="resultName" class="result-name"></h2>
+                <div class="divider"></div>
+                <p id="resultDescription" class="result-description"></p>
+                <div id="resultTraits" class="result-traits"></div>
+                <div id="resultCareers" class="result-careers">
+                    <h3>适合的职业方向</h3>
+                    <p id="careerList"></p>
+                </div>
+                <button id="restartBtn" class="btn btn-primary">重新测试</button>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>本测试仅供娱乐参考，不构成专业心理学建议</p>
+    </footer>
+
+    <script src="js/questions.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
